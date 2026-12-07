@@ -28,6 +28,9 @@ Requires:       gtk-murrine-engine
 %set_build_flags
 %make_build -f fedora/Makefile build
 
+%check
+make -f fedora/Makefile check
+
 %install
 %make_install -f fedora/Makefile PREFIX=%{_prefix} LIBDIR=%{_libdir} SYSCONFDIR=%{_sysconfdir}
 # single-binary compiled package: own everything the build installed
@@ -38,5 +41,5 @@ Requires:       gtk-murrine-engine
 %files -f solarc-theme.files
 
 %changelog
-* Fri Nov 20 2026 Joseph Moon <joemoonmeta@meta.com> - 800c997-5
+* Mon Dec 07 2026 Joseph Moon <joemoonmeta@meta.com> - 800c997-5
 - Initial Fedora packaging generated from debian/ (Regolith Fedora POC)
