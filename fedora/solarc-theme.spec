@@ -34,12 +34,15 @@ make -f fedora/Makefile check
 %install
 %make_install -f fedora/Makefile PREFIX=%{_prefix} LIBDIR=%{_libdir} SYSCONFDIR=%{_sysconfdir}
 # single-binary compiled package: own everything the build installed
+# (theme directories with an index.theme, below /usr/share/icons and /usr/share/themes, whole)
 (cd %{buildroot} && find . \( -type f -o -type l \) | sed 's|^\.||' \
    | sed -E 's|^(/usr/lib/python3[^/]*/site-packages/[^/]+)/.*|\1|; s|^(/usr/share/man/.*)$|\1*|' \
+   | awk '{ f[NR] = $0 } $0 ~ "^/usr/share/(icons|themes)/[^/]+/index[.]theme$" { t[substr($0, 1, length($0) - 12)] } \
+     END { for (d in t) print d; for (i = 1; i <= NR; i++) { split(f[i], p, "/"); if (!(("/" p[2] "/" p[3] "/" p[4] "/" p[5]) in t)) print f[i] } }' \
    | sort -u | sed -E 's|^(/etc/.*)$|%config(noreplace) \1|') > solarc-theme.files
 
 %files -f solarc-theme.files
 
 %changelog
-* Mon Dec 07 2026 Joseph Moon <joemoonmeta@meta.com> - 800c997-5
+* Mon Dec 14 2026 Joseph Moon <joemoonmeta@meta.com> - 800c997-5
 - Initial Fedora packaging generated from debian/ (Regolith Fedora POC)
